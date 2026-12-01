@@ -6,6 +6,8 @@ const cors = require("cors")
 //faço a leitura do .env para pegar as variáveis de ambiente
 require("dotenv").config();
 
+require('../Backend/routes/projects')
+
 
 //crio o servidor
 const app = express()
@@ -28,6 +30,8 @@ app.use("/auth", authRoutes)
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`)
 })
+
+app.use("/projects", require("./routes/projects"))
 
 const runsRoutes = require("./routes/Runs")
 app.use("/runs", runsRoutes)
