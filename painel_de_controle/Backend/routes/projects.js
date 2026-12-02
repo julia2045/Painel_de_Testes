@@ -60,4 +60,30 @@ router.get('/', auth, async(req, res) => {
         }
 })
 
+router.get('/:id/stats', auth, async(req, res) =>{
+    try{
+        //pego o id do usuario que esta logado e o id do projeto que esta sendo acessado
+        const userId = req.userId;
+        //pego o id do projeto que esta sendo acessado
+        const projectId = req.params.id;
+
+        //verifico se o projeto pertence ao usuario que esta logado
+        const project = await pool.query(
+            `SELECT id, name
+            FROM projects
+            WHERE id = $1 AND user_id = $2`,
+            [projectId, userId]
+        );
+        // valido se o projeto existe, se não existir, retorno um erro 404
+        if(project.rows.length === 0){
+            return res.status(404).json({error: 'Projeto não encontrado'});
+        }
+        return res.json(project.rows[0])
+
+    }
+    catch(err){
+        console.error(err);
+        res.status(500).json({error: 'Erro ao buscar estatisticas do projeto'});
+    }
+})
 module.exports = router;
