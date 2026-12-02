@@ -31,6 +31,9 @@ app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`)
 })
 
+const flakyRoutes = require('./routes/flaky');
+app.use('/flaky', flakyRoutes);
+
 app.use("/projects", require("./routes/projects"))
 
 const runsRoutes = require("./routes/Runs")
