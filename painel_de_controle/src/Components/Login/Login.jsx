@@ -4,8 +4,33 @@ import Painel from '../../assets/Painel.png'
 import InfoPainel from '../../assets/InfoPainel.png'
 import Input from '../Forms/InputForms'
 import Styles from './Login.module.css'
+import { login } from '../../Services/Api'
+import useForm from '../../Hooks/UseForm'
+import {validateRequired} from '../../Utils/validators'
 
 const Login = () => {
+  const {values, handleChange} = useForm({email:'', password:''})
+  const [errors, setErrors] = React.useState({})
+  const [apiError, setApiError] = React.useState('')
+
+    async function handleSubmit(event) {
+      event.preventDefault()
+      const newErrors = {
+        email: validateRequired(values.email, 'Email'),
+        password: validateRequired(values.password, 'Senha')
+      }
+      setErrors(newErrors)
+      if(newErrors.email || newErrors.password) return
+      try{
+        setApiError('')
+        const dados = await login(values.email, values.password)   
+        console.log('Login bem-sucedido:', dados)
+
+      } catch (error) {
+        console.log(error.message)
+        setApiError(error.message)
+      }
+    }
   return (
     <section className={Styles.login}>
       <div className={Styles.loginInfo}>
@@ -16,17 +41,26 @@ const Login = () => {
         <div className={Styles.loginForm}>
           <h1>Entrar</h1>
           <p>Acesse seus projetos e acompanhe cada execução.</p>
-          <form action="">
+          <form onSubmit={handleSubmit}>
             <Input 
               label='Email'
               type='email' 
               placeholder='email@email.com' 
+              name='email'
+              value={values.email}
+              onChange={handleChange}
+              error={errors.email}
             />
             <Input 
               label='Senha'
               type='password' 
               placeholder='Sua senha' 
+              name='password'
+              value={values.password}
+              onChange={handleChange}
+              error={errors.password}
             />
+            {apiError && <p className={Styles.apiError}>{apiError}</p>}   {/* só aparece se houver erro da API */}
             <button className='buttonBlue' type='submit'>Entrar</button>
           </form>
         </div>

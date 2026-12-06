@@ -7,7 +7,7 @@ const InputForms = ({
     type, 
     label, 
     value, 
-    onchange, 
+    onChange, 
     error, 
     placeholder, 
    }) => {
@@ -25,10 +25,10 @@ const InputForms = ({
             id={name}
             name={name}
             value={value}
-            onChange={onchange}
-            onBlur={onblur}
+            onChange={onChange}
             placeholder={placeholder}
             className={error ? Styles.error : ''}
+            error={error}
         />
         {isPasswordType && (
             <span 

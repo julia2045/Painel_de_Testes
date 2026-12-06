@@ -69,10 +69,10 @@ router.post('/register', async (req, res ) => {
 
 router.post('/login', async (req, res) => {
   // pego o valor de username e password, verifico se é uma string e que não esta vazia, e tiro os espaços entre as pontas e deixo tudo em minusculo
-  const login = String(req.body?.login || "").trim().toLowerCase();
+  const login = String(req.body?.email || "").trim().toLowerCase();
   const password = String(req.body?.password ||"");
   if (!login || !password) {
-    return res.status(400).json({ error: 'Informe login e senha' });
+    return res.status(400).json({ error: 'Informe email e senha' });
   }
  try {
     const result = await pool.query(
@@ -82,12 +82,12 @@ router.post('/login', async (req, res) => {
     const user = result.rows[0];
 
     if (!user) {
-      return res.status(401).json({ error: 'Login ou senha incorretos' });
+      return res.status(401).json({ error: 'Email ou senha incorretos' });
     }
 
     const ok = await bcrypt.compare(password, user.password_hash);
     if (!ok) {
-      return res.status(401).json({ error: 'Login ou senha incorretos' });
+      return res.status(401).json({ error: 'Email ou senha incorretos' });
     }
 
     const token = jwt.sign(
