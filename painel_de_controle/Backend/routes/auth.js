@@ -59,6 +59,9 @@ router.post('/register', async (req, res ) => {
     res.status(201).json(result.rows[0]);
 
   } catch (error) {
+    if (error.code === '23505') {                                        // 23505 = valor repetido em coluna UNIQUE no PostgreSQL
+        return res.status(409).json({ error: 'Email ou username já cadastrado' }); // 409 = conflito
+    }
     console.error('Error registering user:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
@@ -79,12 +82,12 @@ router.post('/login', async (req, res) => {
     const user = result.rows[0];
 
     if (!user) {
-      return res.status(404).json({ error: 'Usuário não encontrado' });
+      return res.status(401).json({ error: 'Login ou senha incorretos' });
     }
 
     const ok = await bcrypt.compare(password, user.password_hash);
     if (!ok) {
-      return res.status(401).json({ error: 'Senha incorreta' });
+      return res.status(401).json({ error: 'Login ou senha incorretos' });
     }
 
     const token = jwt.sign(
