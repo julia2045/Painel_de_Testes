@@ -43,3 +43,20 @@ export function validatePassword(password) {                     // confere a fo
   }                                                              // fim do if
   return '';                                                     // certo: sem erro
 }                                                                // fim do validatePassword
+
+export function validateName(value) {
+  if (value.trim().split(' ').filter(Boolean).length < 2) return 'Informe nome e sobrenome'
+  return ''
+}
+
+export function validatePhone(value) {
+  if (!/^\d{10,11}$/.test(value)) return 'Use só números com DDD, ex: 11999999999'
+  return ''
+}
+
+export function validatePassword(value) {
+  if (!/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%&*]).{8,}$/.test(value)) {
+    return 'Mínimo de 8 caracteres, com maiúscula, número e símbolo'
+  }
+  return ''
+}

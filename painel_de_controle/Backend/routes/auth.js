@@ -24,7 +24,8 @@ router.post('/register', async (req, res ) => {
   const name = String(req.body?.name || '').trim();
   const username = String(req.body?.username || '').trim().toLowerCase();
   const email = String(req.body?.email || '').trim().toLowerCase();
-  const phone = String(req.body?.phone || '').trim();
+  const phoneRegex = /^\d{10,11}$/;
+  const phone = String(req.body?.phone || '');
   const password = String(req.body?.password || '');
 
   if(name.split(' ').filter(Boolean).length < 2) {
@@ -36,8 +37,8 @@ router.post('/register', async (req, res ) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ error: 'Email inválido' });
   }
-  if (!/^\(\d{2}\) \d{5}-\d{4}$/.test(phone)) {
-    return res.status(400).json({ error: 'Telefone inválido. Use o formato (11) 99999-9999' });
+  if (!phoneRegex.test(phone)) {
+  return res.status(400).json({ error: 'Telefone inválido. Use só números com DDD, ex: 11999999999' })
   }
   if (!/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%&*]).{8,}$/.test(password)) {
     return res.status(400).json({
