@@ -30,7 +30,7 @@ router.get("/", auth, async (req, res) => {
         [project.id],
       );
       const lastRun = runs.rows[0];
-      const sucessRate =
+      const successRate =
         lastRun && lastRun.total_tests > 0
           ? (lastRun.passed_count / lastRun.total_tests) * 100
           : null;
@@ -44,7 +44,7 @@ router.get("/", auth, async (req, res) => {
         lastRun: lastRun || null,
         //depois trago a taxa de sucesso que foi calculada acima,
         // e o resultado das runs, que é o que vai ser mostrado no grafico
-        sucessRate,
+        successRate,
         //trago as runs do mais antigos para o maisrecente
         //eu utilizo os tes pontos para fazer uma copia do array,
         // e depois utilizo o reverse para inverter a ordem
