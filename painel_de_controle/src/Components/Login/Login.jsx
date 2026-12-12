@@ -7,11 +7,13 @@ import Styles from './Login.module.css'
 import { login } from '../../Services/Api'
 import useForm from '../../Hooks/UseForm'
 import {validateRequired} from '../../Utils/validators'
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
   const {values, handleChange} = useForm({email:'', password:''})
   const [errors, setErrors] = React.useState({})
   const [apiError, setApiError] = React.useState('')
+  const navigate = useNavigate()  // Hook do react-router-dom para navegação programática
 
     async function handleSubmit(event) {
       event.preventDefault()
@@ -25,7 +27,8 @@ const Login = () => {
         setApiError('')
         const dados = await login(values.email, values.password)   
         console.log('Login bem-sucedido:', dados)
-
+        localStorage.setItem('token', dados.token)
+        navigate('/projetos')  // Redireciona para a página de projetos após o login bem-sucedido 
       } catch (error) {
         console.log(error.message)
         setApiError(error.message)
